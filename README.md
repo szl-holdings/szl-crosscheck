@@ -271,6 +271,40 @@ validated = validate_lean_build_receipt(receipt)
 print(validated["verdict"], validated["verdict_reasons"])
 ```
 
+## SCITT action-receipt profile
+
+`szl_crosscheck.scitt_profile` projects one crosscheck comparison report into
+a JSON profile of IETF SCITT AI-Agent Action Receipts
+([draft-noa-scitt-ai-agent-receipt-01](https://datatracker.ietf.org/doc/draft-noa-scitt-ai-agent-receipt/),
+Aug 2026, Standards Track). The crosscheck is the acting agent; the dual-chain
+comparison is its action, carried as SCITT-shaped claims (`iss`, `sub`, `cti`,
+action type, payload). This is a JSON profile of the draft's claim roles, not
+a COSE/CBOR implementation and not a transparency service.
+
+The verifier is deny-first and allowlist-total: every claim, envelope key,
+action type and verdict it accepts is listed in the module, and anything
+outside an allowlist fails closed with a `SCITT_HOLD_*` verdict. The
+comparison verdict itself is allowlisted to the four real crosscheck
+verdicts, so a fabricated verdict never passes. When the full report (and
+optionally both chains) are supplied, the dual-receipt digest, the verdict,
+both terminal hashes and the chain linkage are recomputed on verification, so
+a tamper-and-rehash attack that repairs every local digest still fails on the
+report seal. A credential fragment in any claim is refused, never stripped.
+Receipts remain **UNSIGNED_HONEST**; a fabricated signature or tier is
+rejected rather than interpreted. `run_conformance()` executes the full
+negative-conformance case table (15 mutation classes plus 3 linkage cases,
+every one must fail closed) and seals the result in a wall-clock-free digest
+receipt. An accepted envelope means the local shape, digests and linkage
+recomputed exactly — never trust.
+
+```python
+from szl_crosscheck.scitt_profile import build_scitt_receipt, verify_scitt_receipt
+
+receipt = build_scitt_receipt(report)
+result = verify_scitt_receipt(receipt, report=report, chains=(chain_a, chain_b))
+print(result.verdict, result.reason, result.details.get("linkage"))
+```
+
 ## License
 
 Apache-2.0 — see LICENSE (same text as the org's other bench repos).
