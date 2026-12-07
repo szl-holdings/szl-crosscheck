@@ -21,7 +21,7 @@ Homepage = "https://github.com/szl-holdings/szl-crosscheck"
 Source = "https://github.com/szl-holdings/szl-crosscheck"
 Issues = "https://github.com/szl-holdings/szl-crosscheck/issues"
 Changelog = "https://github.com/szl-holdings/szl-crosscheck/releases"
-Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 
 
 [tool.setuptools.packages.find]
