@@ -1,0 +1,4 @@
+# gitleaks ignore: pre-existing false positives (repo-history scan; adjudicated read-only by LAP136V - digest-dense receipts, no real secret). Estate precedent: lyte#131, gac#52.
+8cec5b2abf51b65a4d57cd51e9507bbe6b67f1c0:tests/test_source_binding.py:generic-api-key:154
+8cec5b2abf51b65a4d57cd51e9507bbe6b67f1c0:tests/test_source_binding.py:generic-api-key:174
+8cec5b2abf51b65a4d57cd51e9507bbe6b67f1c0:tests/test_source_binding.py:generic-api-key:74

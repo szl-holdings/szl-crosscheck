@@ -40,4 +40,4 @@ __all__ = [
     "verify_bundle",
     "verify_chain",
 ]
-__version__ = "0.4.0"
+__version__ = "0.4.1"
