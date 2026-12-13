@@ -29,6 +29,10 @@ while the stdlib runner uses a `self_hash` chain. Explicit adapters preserve
 these native records inside an adapter-owned integrity envelope. This does
 not claim that the HTTP service emitted a chain or attested the caller's context.
 
+## Scope and data boundary
+
+The package verifies and compares receipt chains from both harnesses; it never re-measures. Native records are preserved inside an adapter-owned integrity envelope, without claiming that the HTTP service emitted a chain or attested the caller's context. Whether the repository is non-clinical or has a patient-data or PHI policy is UNKNOWN because the excerpt does not state one.
+
 ## Doctrine
 
 - Both chains verify before anything is compared. Tampering voids the run.
@@ -304,6 +308,16 @@ receipt = build_scitt_receipt(report)
 result = verify_scitt_receipt(receipt, report=report, chains=(chain_a, chain_b))
 print(result.verdict, result.reason, result.details.get("linkage"))
 ```
+
+## What this is NOT
+
+- Not a re-measurement tool; it verifies and compares what the harnesses already receipted.
+- Not a comparison of every measurement by default: only shared MEASURED lanes with shared metric keys are compared, and omitted measurements are not established as checked.
+- Not a cross-hardware comparison: numbers from different hardware remain incomparable by design.
+- Not hardware attestation: matching environment and dataset fields are declared evidence.
+- Not a claim that the retrieval HTTP service emitted a chain or attested the caller's context.
+- Not an arbitrary-precision receipt format; tolerance decisions use the reported floating delta.
+- Not a comparison after failed verification: a failed chain produces `INVALID`, and tampering voids the run.
 
 ## License
 
