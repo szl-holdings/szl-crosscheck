@@ -74,7 +74,7 @@ independent data reads and owner countersign remain separate.
   execution replay and perturbation tests rather than generated labels.
 - [Apache Arrow issue 53954](https://github.com/apache/arrow/issues/53954):
   the dream learner's separate PyArrow/NumPy import failure is already
-  addressed by reviewable [GPU Bridge PR #302](https://github.com/szl-holdings/szl-gpu-bridge/pull/302).
+  addressed by reviewable GPU Bridge PR #302 (`szl-holdings/szl-gpu-bridge/pull/302`, private repository; link removed).
   Dependency compatibility, actual training, and measurement semantics
   are **three separate** gates.
 
